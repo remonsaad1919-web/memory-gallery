@@ -1,0 +1,167 @@
+/* ==========================================
+   خاص بصفحة الذكريات فقط (الألبوم والرسالة)
+========================================== */
+body {
+    background: url('images/poweer\ girl.jpg') no-repeat center center fixed !important;
+    background-size: cover !important;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Cairo', sans-serif;
+}
+
+/* العنوان اللي فوق */
+.main-title {
+    color: rgba(78, 9, 110, 0.963) !important;
+    font-size: 2.3rem;
+    margin-top: 40px;
+    font-weight: bold;
+    text-shadow: 2px 2px 10px rgba(6, 6, 6, 0.6);
+    text-align: center;
+}
+
+/* حاوية الألبوم الإجمالية */
+.gallery-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    height: 2900px; /* قصرنا الارتفاع الإجمالي لأن الصور صغرت وبقت ملمومة */
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* 📐 كارت البولاروايد الشيك (صغرناه عشان يبقى سمارت ومش ضخم) */
+.memory-card {
+    background: #ffffff;
+    padding: 10px 10px 30px 10px; /* مسافة رفيعة شيك تحت الصورة */
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    width: 190px;  /* المقاس الذهبي.. لا صغيرة ومبكسلة ولا ضخمة وبشعة */
+    height: 250px;
+    position: absolute;
+    transition: transform 0.3s ease, z-index 0.2s;
+    cursor: pointer;
+}
+
+/* تأثير الـ Hover لما تقف على الصورة تكبر شياكة */
+.memory-card:hover {
+    transform: scale(1.08) rotate(0deg) !important;
+    z-index: 999 !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.memory-card img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    display: block;
+    border-radius: 2px;
+}
+
+/* 🗺️ الرصة الهندسية للـ 10 صور تحت بعض في نص الشاشة بالظبط */
+.card-1  { top: 40px;   left: 295px; transform: rotate(-4deg); z-index: 2; }
+.card-2  { top: 320px;  left: 295px; transform: rotate(5deg);  z-index: 3; }
+.card-3  { top: 600px;  left: 295px; transform: rotate(-5deg); z-index: 4; }
+.card-4  { top: 880px;  left: 295px; transform: rotate(4deg);  z-index: 5; }
+.card-5  { top: 1160px; left: 295px; transform: rotate(-3deg); z-index: 6; }
+.card-6  { top: 1440px; left: 295px; transform: rotate(5deg);  z-index: 7; }
+.card-7  { top: 1720px; left: 295px; transform: rotate(-4deg); z-index: 8; }
+.card-8  { top: 2000px; left: 295px; transform: rotate(4deg);  z-index: 9; }
+.card-9  { top: 2280px; left: 295px; transform: rotate(-5deg); z-index: 10; }
+.card-10 { top: 2560px; left: 295px; transform: rotate(3deg);  z-index: 11; }
+
+/* 📜 سكشن الرسالة النصية تحت خالص */
+.final-text-letter-section {
+    display: block;
+    clear: both;
+    width: 100%;
+    margin-top: 80px; 
+    padding-bottom: 30px;
+    text-align: center;
+}
+
+.css-letter-paper {
+    display: inline-block;
+    width: 100%;
+    max-width: 500px;
+    background: #fdfaf2; /* لون بيج دافي فخم */
+    border: 1px solid #e6dfd1;
+    border-radius: 12px;
+    padding: 35px 30px;
+    box-sizing: border-box;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    text-align: right;
+    direction: rtl;
+    position: relative;
+}
+
+.css-letter-paper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 20px;
+    width: 2px;
+    height: 100%;
+    background: rgba(212, 175, 55, 0.25);
+}
+
+.letter-title {
+    font-size: 1.5rem;
+    color: #8b1e3f;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 2px dashed #e6dfd1;
+    padding-bottom: 8px;
+}
+
+.letter-body-text p {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #2b2b2b;
+    line-height: 1.7;
+    margin: 0 0 12px 0;
+}
+
+/* الـ Lightbox (صندوق تكبير الصور) */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.lightbox-content {
+    max-width: 85%;
+    max-height: 85%;
+    border-radius: 10px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* زرار الرجوع */
+.back-btn {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff !important;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(5px);
+}
